@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>סיום הש״ס — Dashboard de Acompanhamento (2026–2028)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1e3a5f;
+      --primary-light: #2b548a;
+      --accent: #c59b27;
+      --accent-soft: #fdf8e8;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .heb {
+      font-family: "Frank Ruhl Libre", "David Libre", "Times New Roman", serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-weight: 700;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #132640 100%);
+      color: #fff;
+      padding: 24px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-group p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #111827;
+    }
+    .btn-gold:hover { background: #d6aa32; }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.22); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-light); }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+    .kpi-card.gold::before { background: var(--accent); }
+    .kpi-card.green::before { background: var(--success); }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0 4px;
+    }
+    .kpi-card.green .kpi-value { color: var(--success); }
+
+    .kpi-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Progress Banner */
+    .progress-panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 18px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .blocks-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .block-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .block-pill-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .mini-bar {
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .mini-bar > div {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px 8px 0 0;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Card Layout */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Current Week Focus & Daily Checklist */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .focus-grid { grid-template-columns: 1fr; }
+    }
+
+    .sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .session-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.15s;
+    }
+
+    .session-box.checked {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .session-box input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+    }
+
+    .log-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      align-items: end;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* Filters & Tables */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .filters-bar select, .filters-bar input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr.week-done {
+      background: #f0fdf4;
+    }
+
+    tr.week-current {
+      background: var(--accent-soft);
+      outline: 2px solid var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-b3 { background: #e0e7ff; color: #1e40af; }
+    .badge-b1 { background: #fef3c7; color: #92400e; }
+    .badge-b4 { background: #fee2e2; color: #991b1b; }
+    .badge-b2 { background: #dcfce7; color: #166534; }
+
+    .target-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      font-size: 0.84rem;
+    }
+
+    .check-week-btn {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        font-size: 10pt;
+      }
+      header {
+        background: #fff !important;
+        color: #000 !important;
+        border-bottom: 2px solid #000;
+        padding: 10px 0;
+      }
+      .title-group p { color: #333; }
+      .header-actions, .tabs, .no-print, .filters-bar {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        margin: 10px 0;
+        padding: 0;
+      }
+      .card, .kpi-card, .progress-panel {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+      .tab-content {
+        display: block !important;
+      }
+      #tab-focus {
+        display: none !important;
+      }
+      table {
+        font-size: 8.5pt;
+      }
+      th, td {
+        padding: 5px 6px;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+
+    /* Relatorios quinzenais */
+    .reports-intro { color: var(--text-muted); font-size: 0.9rem; margin: -4px 0 16px; }
+    .reports-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .report-kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .report-kpi-label { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 4px; }
+    .report-kpi-value { color: var(--primary); font-size: 1.35rem; font-weight: 750; }
+    .report-kpi-sub { color: var(--text-muted); font-size: 0.78rem; margin-top: 3px; }
+    .report-period { border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; background: var(--surface); }
+    .report-period-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .report-period-title { color: var(--primary); font-weight: 750; font-size: 1.05rem; }
+    .report-status { border-radius: 99px; padding: 4px 10px; font-size: 0.75rem; font-weight: 700; background: var(--accent-soft); color: #8a6410; }
+    .report-status.closed { background: var(--success-bg); color: var(--success); }
+    .report-progress { height: 8px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin: 7px 0 4px; }
+    .report-progress > div { height: 100%; background: var(--success); border-radius: inherit; }
+    .report-detail { color: var(--text-muted); font-size: 0.82rem; margin-top: 10px; }
+    .report-note { margin-top: 8px; padding: 9px 11px; background: var(--surface-alt); border-radius: 8px; font-size: 0.83rem; }
+    .report-empty { padding: 24px; text-align: center; color: var(--text-muted); background: var(--surface-alt); border: 1px dashed var(--border); border-radius: 10px; }
+
+    /* Supabase authentication and cloud-sync UI */
+    .auth-screen { max-width: 440px; margin: 8vh auto; padding: 28px; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+    .auth-screen h2 { color: var(--primary); margin-bottom: 8px; }
+    .auth-screen p { color: var(--text-muted); font-size: .92rem; margin-bottom: 18px; }
+    .auth-screen label { display:block; font-weight:700; font-size:.88rem; margin:12px 0 5px; }
+    .auth-screen input { width:100%; padding:11px 12px; border:1px solid var(--border); border-radius:8px; font-size:1rem; }
+    .auth-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .auth-message { min-height:1.4em; margin-top:12px; font-size:.88rem; color:var(--text-muted); overflow-wrap:anywhere; }
+    .auth-message.error { color:#b91c1c; }
+    .auth-message.success { color:#15803d; }
+    #authScreen[hidden] { display:none !important; }
+    body.auth-locked header, body.auth-locked .container { display:none !important; }
+    .sync-status { color:#e2e8f0; font-size:.78rem; align-self:center; }
+    @media (max-width:600px) { .auth-screen { margin: 5vh 14px; padding:22px; } }
+
+  </style>
+</head>
+<body class="auth-locked">
+
+<section id="authScreen" class="auth-screen" aria-live="polite">
+  <h2><span class="heb">סיום הש״ס</span> — Acesso pessoal</h2>
+  <p>Entre com seu e-mail e senha para acessar e sincronizar seu progresso em todos os seus aparelhos.</p>
+  <form id="authForm">
+    <label for="authEmail">E-mail</label>
+    <input id="authEmail" type="email" autocomplete="email" required placeholder="seu@email.com" />
+    <label for="authPassword">Senha</label>
+    <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Mínimo de 6 caracteres" />
+    <div class="auth-actions">
+      <button class="btn-primary" type="submit" id="authSubmit">Entrar</button>
+      <button class="btn-secondary" type="button" id="authSignup">Criar conta</button>
+      <button class="btn-secondary" type="button" id="authModeToggle">Já tenho conta — entrar</button>
+      <button class="btn-secondary" type="button" id="authReset">Esqueci a senha</button>
+    </div>
+  </form>
+  <div id="authMessage" class="auth-message"></div>
+</section>
+
+<header>
+  <div class="header-inner">
+    <div class="title-group">
+      <h1><span class="heb">סיום הש״ס</span> — Plano A (ordem intercalada por dificuldade)</h1>
+      <p id="dashboardSummary">Plano A · 37 Massechtot · 2.683 Dapim · 1.245h · Início: 13/12/2026 · 104 semanas (última parcial)</p>
+    </div>
+    <div class="header-actions">
+      <span id="syncStatus" class="sync-status">Conectando...</span>
+      <button class="btn-outline-light" onclick="signOut()">Sair</button>
+      <button class="btn-gold" onclick="window.print()">🖨️ Imprimir Planejamento</button>
+      <button class="btn-outline-light" onclick="exportBackup()">💾 Exportar Backup</button>
+      <button class="btn-outline-light" onclick="document.getElementById('importFile').click()">📂 Importar</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Progresso Geral (Dapim)</div>
+      <div class="kpi-value" id="kpiPct">0,0%</div>
+      <div class="kpi-sub"><strong id="kpiDapimDone">0</strong> de <span id="kpiDapimTotal">2.683</span> dapim · Faltam <strong id="kpiDapimLeft">2.683</strong></div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Carga Horária (Estimada vs Real)</div>
+      <div class="kpi-value" id="kpiHoursDone">0,0 h</div>
+      <div class="kpi-sub">Meta: <span id="kpiHoursGoal">1.245</span> h · Faltam <strong id="kpiHoursLeft">1.245,0 h</strong></div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Semanas Concluídas</div>
+      <div class="kpi-value" id="kpiWeeksDone">0 / 104</div>
+      <div class="kpi-sub">Faltam <strong id="kpiWeeksLeft">104 semanas</strong> · <span id="kpiMassechtotDone">0</span>/37 Massechtot</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Previsão Dinâmica de Siyum</div>
+      <div class="kpi-value" id="kpiForecastDate" style="font-size:1.35rem;">09/12/2028</div>
+      <div class="kpi-sub" id="kpiPaceNote">Ritmo planejado: 12h/semana (6 sessões)</div>
+    </div>
+  </div>
+
+  <!-- Progress Bar & 4 Blocks Summary -->
+  <div class="progress-panel">
+    <div class="progress-header">
+      <strong>Plano A — Linha do Tempo (Blocos 3 → 1 → 4 → 2)</strong>
+      <span id="progressSummaryText" style="font-size:0.9rem; color:var(--text-muted);">0% concluído</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="mainProgressFill"></div>
+    </div>
+    <div class="blocks-strip" id="blocksStrip"></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs no-print">
+    <button class="tab-btn active" onclick="switchTab('focus', this)">📅 Semana Atual & Checklist</button>
+    <button class="tab-btn" id="calendarTabLabel" onclick="switchTab('calendar', this)">🗓️ Calendário Completo (104 Semanas)</button>
+    <button class="tab-btn" onclick="switchTab('massechtot', this)">📚 As 37 Massechtot por Bloco</button>
+    <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ הגדרות — Configurações</button>
+    <button class="tab-btn" onclick="switchTab('reports', this)">Relatorios</button>
+  </div>
+
+  <!-- TAB 1: CURRENT WEEK & CHECKLIST -->
+  <div id="tab-focus" class="tab-content active">
+    <div class="focus-grid">
+      <div class="card">
+        <div class="card-title">
+          <span id="focusWeekTitle">Semana 1 (13/12/2026 – 19/12/2026)</span>
+          <select id="weekSelector" onchange="selectFocusWeek(this.value)" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-weight:600;"></select>
+        </div>
+
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">
+          <strong id="focusWeekHoursLabel">Meta planejada para esta semana:</strong>
+        </p>
+        <div id="focusWeekTargets" style="margin-bottom:16px;"></div>
+
+        <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">
+          Checklist Semanal — 6 Sessões (Guemará com Rashi):
+        </div>
+        <div class="sessions-grid" id="sessionsGrid"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <div style="font-size:0.88rem; color:var(--text-muted);">
+            Marcar semana como concluída atualiza automaticamente o quanto falta para o <span class="heb">סיום</span>:
+          </div>
+          <button id="toggleWeekDoneBtn" class="btn-success" onclick="toggleCurrentWeekComplete()">
+            ✅ Marcar Semana como Concluída
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⏱️ Registro Real de Estudo (Dapim & Horas)</div>
+        <p style="font-size:0.86rem; color:var(--text-muted);">
+          Registre aqui o que foi efetivamente estudado na semana selecionada (caso tenha adiantado, atrasado ou ajustado seu ritmo real).
+        </p>
+
+        <div class="log-form">
+          <div class="form-group">
+            <label>Dapim estudados na semana</label>
+            <input type="number" step="0.5" min="0" id="actualDapimInput" placeholder="Ex: 25" />
+          </div>
+          <div class="form-group">
+            <label>Horas reais estudadas</label>
+            <input type="number" step="0.25" min="0" id="actualHoursInput" placeholder="Ex: 12" />
+          </div>
+          <div class="form-group">
+            <label>Observação / Marcos</label>
+            <input type="text" id="weekNoteInput" placeholder="Ex: Siyum Bechorot!" />
+          </div>
+          <button class="btn-primary" onclick="saveWeekActuals()">Salvar Registro</button>
+        </div>
+
+        <div id="calibrationBox" style="margin-top:18px; padding:12px 14px; background:var(--accent-soft); border:1px solid #f3e2a9; border-radius:10px; font-size:0.86rem;">
+          <strong>💡 Calibração de Ritmo (Critério Oficial):</strong><br/>
+          Planejado até esta semana: <strong id="calPlanned">0 dapim / 0h</strong>.<br/>
+          Realizado registrado: <strong id="calActual">0 dapim / 0h</strong>.<br/>
+          <span id="calAdvice" style="color:var(--text-muted);">Após as 3 primeiras Massechtot do Bloco 3 (נדה, נזיר e קידושין), compare o tempo real com as estimativas de 23, 35 e 18 min/daf.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: 104 WEEKS CALENDAR -->
+  <div id="tab-calendar" class="tab-content">
+    <div class="card">
+      <div class="card-title">
+        <span>Cronograma do Plano A — calendário completo</span>
+        <span style="font-size:0.85rem; font-weight:normal; color:var(--text-muted);">Calculado pelos minutos/daf originais; a última semana pode ser parcial</span>
+      </div>
+
+      <div class="filters-bar no-print">
+        <select id="filterBlock" onchange="renderCalendarTable()">
+          <option value="ALL">Todos os Blocos (3 → 1 → 4 → 2)</option>
+          <option value="3">1º: Bloco 3 (60–90 dapim)</option>
+          <option value="1">2º: Bloco 1 (Pequenas)</option>
+          <option value="4">3º: Bloco 4 (+90 dapim)</option>
+          <option value="2">4º: Bloco 2 (30–60 dapim)</option>
+        </select>
+        <select id="filterStatus" onchange="renderCalendarTable()">
+          <option value="ALL">Todas as Semanas</option>
+          <option value="PENDING">Pendentes</option>
+          <option value="DONE">Concluídas</option>
+        </select>
+        <input type="text" id="searchMassechet" placeholder="Buscar Massechet (ex: ברכות, שבת...)" oninput="renderCalendarTable()" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sem.</th>
+              <th>Período (Dom – Sáb)</th>
+              <th>Bloco</th>
+              <th>Meta de Estudo (Massechet e Dapim)</th>
+              <th>Dapim</th>
+              <th>Horas Est.</th>
+              <th id="calendarSessionsHeading">Sessões marcadas</th>
+              <th>Real (Dap / H)</th>
+              <th class="no-print">Status</th>
+            </tr>
+          </thead>
+          <tbody id="calendarBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 37 MASSECHTOT TABLE -->
+  <div id="tab-massechtot" class="tab-content">
+    <div class="card" id="independentStudyCard">
+      <div class="card-title"><span>Registro avulso — dapim estudados fora do cronograma</span><span style="font-size:.82rem;font-weight:normal;color:var(--text-muted)">Independente das semanas</span></div>
+      <p style="font-size:.88rem;color:var(--text-muted);margin:-4px 0 14px">Registre qualquer estudo, em qualquer dia e em qualquer Massechet. O registro atualiza o progresso geral e as projeções, sem marcar ou alterar semanas do calendário. Para evitar duplicidade, um daf já registrado na mesma Massechet não pode ser registrado novamente.</p>
+      <form id="independentStudyForm" class="log-form">
+        <div class="form-group"><label for="independentMassechet">Massechet</label><select id="independentMassechet" required></select></div>
+        <div class="form-group"><label for="independentDafFrom">Daf inicial</label><input id="independentDafFrom" type="number" min="2" step="1" placeholder="Ex.: 2" required></div>
+        <div class="form-group"><label for="independentDafTo">Daf final</label><input id="independentDafTo" type="number" min="2" step="1" placeholder="Ex.: 6" required></div>
+        <div class="form-group"><label for="independentMinutes">Tempo total (minutos)</label><input id="independentMinutes" type="number" min="1" step="1" placeholder="Ex.: 125" required></div>
+        <div class="form-group"><label for="independentDate">Data do estudo</label><input id="independentDate" type="date" required></div>
+        <div class="form-group" style="align-self:end"><button class="btn-primary" type="submit">Registrar estudo avulso</button></div>
+      </form>
+      <div id="independentStudyPreview" style="font-size:.84rem;color:var(--text-muted);margin:10px 0" aria-live="polite">Selecione a Massechet e o intervalo de dapim para visualizar o registro.</div>
+      <div id="independentStudySummary" style="margin:12px 0"></div>
+      <div style="font-weight:700;margin:14px 0 8px">Histórico de registros avulsos</div>
+      <div id="independentStudyHistory"><div class="empty-state">Nenhum registro avulso ainda.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <span>Plano A — 37 Massechtot (ordem intercalada por dificuldade)</span>
+        <span id="massechetTotals" style="font-size:0.85rem; font-weight:normal; color:var(--text-muted);">Total: 2.683 dapim · 1.245 horas</span>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin:-4px 0 14px;">
+        Plano A: sequência alternada por dificuldade. Escala pessoal: leve (0–4,5), média (5–6,5), média-alta (7–7,5), difícil (8–8,5) e muito difícil (9–10). O Plano B continua sendo a sequência original.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Seq.</th>
+              <th>Bloco</th>
+              <th>Massechet</th>
+              <th>Dapim</th>
+              <th>Min / Daf</th>
+              <th>Dificuldade</th>
+              <th>Horas Est.</th>
+              <th>Semanas Previstas</th>
+              <th>Progresso</th>
+            </tr>
+          </thead>
+          <tbody id="massechtotBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: SETTINGS -->
+  <div id="tab-settings" class="tab-content">
+    <div class="card">
+      <div class="card-title">הגדרות — Configurações do Plano A</div>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin:-4px 0 16px;">
+        As alterações são salvas na nuvem. Semanas concluídas ou já iniciadas permanecem exatamente como estavam; as mudanças afetam somente o planejamento a partir da semana seguinte.
+      </p>
+      <div class="settings-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:18px;">
+        <div class="form-group"><label for="cfgWeeklyHours">Meta de horas por semana</label><input id="cfgWeeklyHours" type="number" min="1" max="80" step="0.5"></div>
+        <div class="form-group"><label for="cfgSessions">Sessões por semana (1–6)</label><input id="cfgSessions" type="number" min="1" max="6" step="1"></div>
+        <div class="form-group"><label for="cfgStartDate">Data inicial</label><input id="cfgStartDate" type="date"></div>
+      </div>
+      <div id="cfgStartDateNote" style="font-size:0.82rem; color:var(--text-muted); margin:-8px 0 16px;"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <strong>Dados e ordem das Massechtot</strong>
+        <span style="font-size:0.8rem; color:var(--text-muted);">Altere a ordem, o bloco, dapim, minutos por daf e dificuldade.</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ordem</th><th>Massechet</th><th>Bloco</th><th>Dapim</th><th>Min/daf</th><th>Dificuldade</th></tr></thead>
+          <tbody id="settingsMassechtotBody"></tbody>
+        </table>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+        <button class="btn-primary" onclick="saveSettings()">Salvar configurações na nuvem</button>
+        <button class="btn-secondary" onclick="resetSettingsDraft()">Descartar alterações</button>
+      </div>
+      <p id="settingsMessage" style="font-size:0.85rem; color:var(--text-muted); margin-top:12px;" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- TAB 5: RELATORIOS -->
+  <div id="tab-reports" class="tab-content">
+    <div class="card">
+      <div class="card-title"><span>Relatorios</span><span style="font-size:0.82rem; font-weight:normal; color:var(--text-muted);">Ciclos de 14 dias</span></div>
+      <p class="reports-intro">Relatórios calculados automaticamente a cada duas semanas, seguindo as semanas do seu cronograma. Os dados são atualizados conforme você registra sessões, dapim, horas e semanas concluídas.</p>
+      <div id="reportsOverview"></div>
+      <div id="reportsHistory"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // Supabase: chave publishable própria para uso no navegador.
+  const SUPABASE_URL = "https://tjucizeybknfkcqkdnym.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nlriEw1frVAtlAQZGZi2GQ_W6bUXob0";
+  const STORAGE_KEY = "siyum_shas_2026_state_v2_plan_a";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+  let currentUser = null;
+  let cloudReady = false;
+  let cloudSaveTimer = null;
+  let cloudSaveInFlight = false;
+  let cloudSaveAgain = false;
+  let authBusy = false;
+  let authMode = "signin";
+  let lastHandledUserId = null;
+
+  function setSyncStatus(message, kind = "") {
+    const el = document.getElementById("syncStatus");
+    if (el) { el.textContent = message; el.style.color = kind === "error" ? "#fecaca" : (kind === "success" ? "#bbf7d0" : "#e2e8f0"); }
+  }
+  function setAuthMessage(message, kind = "") {
+    const el = document.getElementById("authMessage");
+    if (!el) return;
+    el.textContent = message;
+    el.className = "auth-message" + (kind ? " " + kind : "");
+  }
+  function showAuthScreen(show) {
+    document.body.classList.toggle("auth-locked", show);
+    document.getElementById("authScreen").hidden = !show;
+  }
+  function localStateHasProgress(candidate) {
+    return !!(candidate && candidate.weeks && Object.keys(candidate.weeks).length);
+  }
+  function loadLocalState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (e) { console.error("Erro ao carregar estado local:", e); }
+  }
+  async function loadCloudState(user) {
+    setSyncStatus("Carregando nuvem...");
+    const { data, error } = await supabaseClient
+      .from("siyum_progress")
+      .select("state, updated_at")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (error) throw error;
+
+    if (data && data.state) {
+      // Se já existe progresso na nuvem, ele é a fonte principal.
+      state = { selectedWeek: 1, weeks: {}, ...data.state };
+      applySettingsFromState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      setSyncStatus("Sincronizado", "success");
+    } else {
+      const localCandidate = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (localStateHasProgress(localCandidate)) {
+        const shouldMigrate = confirm("Encontrei progresso salvo neste navegador, mas ainda não há progresso na nuvem para esta conta. Deseja enviar esse progresso para a nuvem agora?");
+        if (shouldMigrate) state = { selectedWeek: 1, weeks: {}, ...localCandidate };
+        else state = { selectedWeek: 1, weeks: {} };
+      } else {
+        state = { selectedWeek: 1, weeks: {} };
+      }
+      applySettingsFromState();
+      await writeCloudState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      setSyncStatus("Sincronizado", "success");
+    }
+    cloudReady = true;
+    updateDashboard();
+  }
+  async function writeCloudState() {
+    if (!currentUser) return;
+    const payload = {
+      user_id: currentUser.id,
+      state: state,
+      updated_at: new Date().toISOString()
+    };
+    const { error } = await supabaseClient.from("siyum_progress").upsert(payload, { onConflict: "user_id" });
+    if (error) throw error;
+  }
+  async function flushCloudSave() {
+    if (!cloudReady || !currentUser) return;
+    if (cloudSaveInFlight) { cloudSaveAgain = true; return; }
+    cloudSaveInFlight = true;
+    setSyncStatus("Salvando...");
+    try {
+      await writeCloudState();
+      setSyncStatus("Sincronizado", "success");
+    } catch (error) {
+      console.error("Erro ao sincronizar:", error);
+      setSyncStatus("Falha na sincronização", "error");
+    } finally {
+      cloudSaveInFlight = false;
+      if (cloudSaveAgain) { cloudSaveAgain = false; flushCloudSave(); }
+    }
+  }
+  async function refreshCloudState() {
+    if (!currentUser || !cloudReady || cloudSaveTimer || cloudSaveInFlight) return;
+    try {
+      const { data, error } = await supabaseClient.from("siyum_progress")
+        .select("state").eq("user_id", currentUser.id).maybeSingle();
+      if (error) throw error;
+      if (data && data.state) {
+        state = { selectedWeek: 1, weeks: {}, ...data.state };
+        applySettingsFromState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateDashboard();
+        setSyncStatus("Sincronizado", "success");
+      }
+    } catch (error) {
+      console.error("Erro ao atualizar da nuvem:", error);
+      setSyncStatus("Erro ao atualizar", "error");
+    }
+  }
+  async function handleAuthSession(session) {
+    cloudReady = false;
+    currentUser = session?.user || null;
+    if (!currentUser) {
+      lastHandledUserId = null;
+      showAuthScreen(true);
+      setSyncStatus("Desconectado");
+      return;
+    }
+    if (cloudReady && lastHandledUserId === currentUser.id) return;
+    lastHandledUserId = currentUser.id;
+    showAuthScreen(false);
+    try {
+      await loadCloudState(currentUser);
+    } catch (error) {
+      console.error("Erro ao carregar nuvem:", error);
+      showAuthScreen(true);
+      setAuthMessage("Não foi possível acessar o banco. Confira se executou o SQL de configuração no Supabase. Detalhe: " + (error.message || "erro desconhecido"), "error");
+      setSyncStatus("Erro de conexão", "error");
+    }
+  }
+  async function signOut() {
+    cloudReady = false;
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) alert("Não foi possível sair: " + error.message);
+  }
+  async function initializeCloudApp() {
+    document.getElementById("authForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (authBusy) return;
+      authBusy = true;
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const submit = document.getElementById("authSubmit");
+      submit.disabled = true;
+      try {
+        if (authMode === "signup") {
+          const { data, error } = await supabaseClient.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.session) await handleAuthSession(data.session);
+          else setAuthMessage("Conta criada. Confira seu e-mail para confirmar o cadastro e depois volte aqui para entrar.", "success");
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          await handleAuthSession(data.session);
+        }
+      } catch (error) { setAuthMessage(error.message || "Falha na autenticação.", "error"); }
+      finally { authBusy = false; submit.disabled = false; }
+    });
+    document.getElementById("authSignup").addEventListener("click", () => {
+      authMode = "signup";
+      document.getElementById("authSubmit").textContent = "Criar conta";
+      document.getElementById("authPassword").autocomplete = "new-password";
+      setAuthMessage("Crie sua conta com e-mail e uma senha de pelo menos 6 caracteres.");
+    });
+    document.getElementById("authModeToggle").addEventListener("click", () => {
+      authMode = "signin";
+      document.getElementById("authSubmit").textContent = "Entrar";
+      document.getElementById("authPassword").autocomplete = "current-password";
+      setAuthMessage("Entre com seu e-mail e senha.");
+    });
+    document.getElementById("authReset").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email) { setAuthMessage("Digite seu e-mail primeiro para receber o link de redefinição.", "error"); return; }
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      setAuthMessage(error ? error.message : "Se o endereço estiver cadastrado, você receberá um e-mail para redefinir a senha.", error ? "error" : "success");
+    });
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      // Evita trabalho pesado dentro do callback síncrono do SDK.
+      setTimeout(() => handleAuthSession(session), 0);
+    });
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;    await handleAuthSession(data.session);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshCloudState(); });
+    window.addEventListener("focus", refreshCloudState);
+  }
+
+  // =========================================================================
+  // 1. DADOS OFICIAIS DO NOVO SEDER (3 -> 1 -> 4 -> 2)
+  // =========================================================================
+  const BLOCKS_META = {
+    3: { id: 3, order: 1, name: "Bloco 3 — 60–90 dapim", badge: "badge-b3", weeksApprox: 25 },
+    1: { id: 1, order: 2, name: "Bloco 1 — Pequenas", badge: "badge-b1", weeksApprox: 4 },
+    4: { id: 4, order: 3, name: "Bloco 4 — +90 dapim", badge: "badge-b4", weeksApprox: 64 },
+    2: { id: 2, order: 4, name: "Bloco 2 — 30–60 dapim", badge: "badge-b2", weeksApprox: 11 }
+  };
+
+  const DEFAULT_MASSECHTOT_DATA = [
+    // Bloco 3 — 9 Massechtot · 682 dapim
+    { id: 9, block: 3, name: "נדה", dapim: 72, minPerDaf: 23, difficulty: 6, hours: 72 * 23 / 60 },
+    { id: 2, block: 3, name: "נזיר", dapim: 65, minPerDaf: 35, difficulty: 9, hours: 65 * 35 / 60 },
+    { id: 3, block: 3, name: "קידושין", dapim: 81, minPerDaf: 18, difficulty: 5, hours: 81 * 18 / 60 },
+    { id: 4, block: 3, name: "נדרים", dapim: 90, minPerDaf: 35, difficulty: 9, hours: 90 * 35 / 60 },
+    { id: 5, block: 3, name: "עבודה זרה", dapim: 75, minPerDaf: 23, difficulty: 6, hours: 75 * 23 / 60 },
+    { id: 6, block: 3, name: "בכורות", dapim: 60, minPerDaf: 28, difficulty: 8, hours: 60 * 28 / 60 },
+    { id: 7, block: 3, name: "יומא", dapim: 87, minPerDaf: 23, difficulty: 6, hours: 87 * 23 / 60 },
+    { id: 8, block: 3, name: "גיטין", dapim: 89, minPerDaf: 26.5, difficulty: 5.5, hours: 89 * 26.5 / 60 },
+    { id: 1, block: 3, name: "ברכות", dapim: 63, minPerDaf: 28, difficulty: 6, hours: 63 * 28 / 60 },
+    // Bloco 1 — 7 Massechtot · 146 dapim
+    { id: 10, block: 1, name: "הוריות", dapim: 13, minPerDaf: 18, difficulty: 4, hours: 13 * 18 / 60 },
+    { id: 11, block: 1, name: "כריתות", dapim: 27, minPerDaf: 18, difficulty: 8, hours: 27 * 18 / 60 },
+    { id: 12, block: 1, name: "מועד קטן", dapim: 28, minPerDaf: 18, difficulty: 4, hours: 28 * 18 / 60 },
+    { id: 13, block: 1, name: "תמיד", dapim: 8, minPerDaf: 18, difficulty: 6, hours: 8 * 18 / 60 },
+    { id: 14, block: 1, name: "חגיגה", dapim: 26, minPerDaf: 18, difficulty: 4, hours: 26 * 18 / 60 },
+    { id: 15, block: 1, name: "מעילה", dapim: 21, minPerDaf: 18, difficulty: 6, hours: 21 * 18 / 60 },
+    { id: 16, block: 1, name: "מכות", dapim: 23, minPerDaf: 18, difficulty: 5, hours: 23 * 18 / 60 },
+    // Bloco 4 — 12 Massechtot · 1504 dapim
+    { id: 17, block: 4, name: "סנהדרין", dapim: 112, minPerDaf: 23, difficulty: 6, hours: 112 * 23 / 60 },
+    { id: 18, block: 4, name: "מנחות", dapim: 109, minPerDaf: 35, difficulty: 10, hours: 109 * 35 / 60 },
+    { id: 19, block: 4, name: "בבא מציעא", dapim: 118, minPerDaf: 28.2, difficulty: 5, hours: 118 * 28.2 / 60 },
+    { id: 20, block: 4, name: "יבמות", dapim: 121, minPerDaf: 35, difficulty: 9, hours: 121 * 35 / 60 },
+    { id: 21, block: 4, name: "בבא קמא", dapim: 118, minPerDaf: 28.2, difficulty: 6, hours: 118 * 28.2 / 60 },
+    { id: 22, block: 4, name: "זבחים", dapim: 119, minPerDaf: 35, difficulty: 10, hours: 119 * 35 / 60 },
+    { id: 23, block: 4, name: "פסחים", dapim: 120, minPerDaf: 26.5, difficulty: 7, hours: 120 * 26.5 / 60 },
+    { id: 24, block: 4, name: "חולין", dapim: 141, minPerDaf: 35, difficulty: 9, hours: 141 * 35 / 60 },
+    { id: 25, block: 4, name: "שבת", dapim: 156, minPerDaf: 24.8, difficulty: 7, hours: 156 * 24.8 / 60 },
+    { id: 26, block: 4, name: "כתובות", dapim: 111, minPerDaf: 26.5, difficulty: 8, hours: 111 * 26.5 / 60 },
+    { id: 27, block: 4, name: "בבא בתרא", dapim: 175, minPerDaf: 35, difficulty: 7.5, hours: 175 * 35 / 60 },
+    { id: 28, block: 4, name: "עירובין", dapim: 104, minPerDaf: 35, difficulty: 9, hours: 104 * 35 / 60 },
+    // Bloco 2 — 9 Massechtot · 351 dapim
+    { id: 29, block: 2, name: "תענית", dapim: 30, minPerDaf: 18, difficulty: 4, hours: 30 * 18 / 60 },
+    { id: 30, block: 2, name: "ערכין", dapim: 33, minPerDaf: 28, difficulty: 8, hours: 33 * 28 / 60 },
+    { id: 31, block: 2, name: "מגילה", dapim: 31, minPerDaf: 18, difficulty: 4, hours: 31 * 18 / 60 },
+    { id: 32, block: 2, name: "שבועות", dapim: 48, minPerDaf: 28, difficulty: 8, hours: 48 * 28 / 60 },
+    { id: 33, block: 2, name: "ביצה", dapim: 39, minPerDaf: 18, difficulty: 5, hours: 39 * 18 / 60 },
+    { id: 34, block: 2, name: "תמורה", dapim: 33, minPerDaf: 28, difficulty: 4, hours: 33 * 28 / 60 },
+    { id: 35, block: 2, name: "סוטה", dapim: 48, minPerDaf: 23, difficulty: 6, hours: 48 * 23 / 60 },
+    { id: 36, block: 2, name: "ראש השנה", dapim: 34, minPerDaf: 23, difficulty: 5, hours: 34 * 23 / 60 },
+    { id: 37, block: 2, name: "סוכה", dapim: 55, minPerDaf: 18, difficulty: 5, hours: 55 * 18 / 60 }
+  ];
+
+  let MASSECHTOT_DATA = DEFAULT_MASSECHTOT_DATA.map(m => ({ ...m }));
+  let APP_SETTINGS = {
+    weeklyHours: 12,
+    sessionsPerWeek: 6,
+    startDate: "2026-12-13",
+    massechtot: DEFAULT_MASSECHTOT_DATA.map((m, index) => ({ ...m, order: index + 1 }))
+  };
+  let TOTAL_DAPIM = MASSECHTOT_DATA.reduce((sum, m) => sum + m.dapim, 0);
+  let TOTAL_HOURS = MASSECHTOT_DATA.reduce((sum, m) => sum + m.dapim * m.minPerDaf / 60, 0);
+  let START_DATE = new Date(2026, 11, 13);
+
+  function parseLocalDate(value) {
+    const parts = String(value || "2026-12-13").split("-").map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  function serializeWeek(week) {
+    return {
+      weekNum: week.weekNum,
+      startDate: week.startDate.toISOString(),
+      endDate: week.endDate.toISOString(),
+      sessionsPerWeek: week.sessionsPerWeek || 6,
+      segments: week.segments.map(seg => ({ ...seg })),
+      plannedDapim: week.plannedDapim,
+      plannedHours: week.plannedHours
+    };
+  }
+
+  function deserializeWeek(week) {
+    return {
+      ...week,
+      startDate: new Date(week.startDate),
+      endDate: new Date(week.endDate),
+      sessionsPerWeek: week.sessionsPerWeek || 6,
+      segments: (week.segments || []).map(seg => ({ ...seg }))
+    };
+  }
+
+  function normalizeSettings(raw) {
+    const defaults = {
+      weeklyHours: 12,
+      sessionsPerWeek: 6,
+      startDate: "2026-12-13",
+      massechtot: DEFAULT_MASSECHTOT_DATA.map((m, index) => ({ ...m, order: index + 1 }))
+    };
+    const source = raw || {};
+    const supplied = Array.isArray(source.massechtot) ? source.massechtot : defaults.massechtot;
+    const byId = new Map(supplied.map((m, index) => [Number(m.id), { ...m, order: Number(m.order || index + 1) }]));
+    const massechtot = defaults.massechtot.map(def => {
+      const m = byId.get(def.id) || def;
+      return {
+        id: def.id, name: def.name,
+        block: Number(m.block ?? def.block),
+        dapim: Number(m.dapim ?? def.dapim),
+        minPerDaf: Number(m.minPerDaf ?? def.minPerDaf),
+        difficulty: Number(m.difficulty ?? def.difficulty),
+        order: Number(m.order ?? def.order)
+      };
+    }).sort((a, b) => a.order - b.order);
+    return {
+      weeklyHours: Number(source.weeklyHours || defaults.weeklyHours),
+      sessionsPerWeek: Number(source.sessionsPerWeek || defaults.sessionsPerWeek),
+      startDate: source.startDate || defaults.startDate,
+      massechtot
+    };
+  }
+
+  function buildSchedule(settings = APP_SETTINGS, frozenWeeks = []) {
+    const frozen = (frozenWeeks || []).map(deserializeWeek).sort((a, b) => a.weekNum - b.weekNum);
+    const frozenThrough = frozen.length ? frozen[frozen.length - 1].weekNum : 0;
+    const consumed = {};
+    frozen.forEach(w => w.segments.forEach(seg => {
+      consumed[seg.massechetId] = (consumed[seg.massechetId] || 0) + Number(seg.dapimCount || 0);
+    }));
+
+    let currentWeek = frozenThrough + 1;
+    let weekRemainingMin = settings.weeklyHours * 60;
+    const weeks = [...frozen];
+    const startDate = parseLocalDate(settings.startDate);
+
+    function createEmptyWeek(num) {
+      const start = new Date(startDate);
+      start.setDate(startDate.getDate() + (num - 1) * 7);
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      return { weekNum: num, startDate: start, endDate: end, sessionsPerWeek: settings.sessionsPerWeek, segments: [], plannedDapim: 0, plannedHours: 0 };
+    }
+
+    let weekObj = createEmptyWeek(currentWeek);
+    const items = [...settings.massechtot].sort((a, b) => a.order - b.order);
+    items.forEach(m => {
+      let remDapim = Math.max(0, Number(m.dapim) - (consumed[m.id] || 0));
+      let startDafCursor = 2 + (consumed[m.id] || 0);
+      while (remDapim > 0.000001) {
+        if (weekRemainingMin < 0.000001) {
+          weeks.push(weekObj);
+          currentWeek++;
+          weekObj = createEmptyWeek(currentWeek);
+          weekRemainingMin = settings.weeklyHours * 60;
+        }
+        const dafCapacity = weekRemainingMin / m.minPerDaf;
+        const dafCount = Math.min(remDapim, dafCapacity);
+        const usedMin = dafCount * m.minPerDaf;
+        const endDafCursor = startDafCursor + dafCount;
+        const finishesMassechet = dafCount >= remDapim - 0.000001;
+        // Cada daf é atribuído a uma única semana: usa-se o ponto médio
+        // do daf dentro do intervalo contínuo de estudo deste segmento.
+        const dafList = [];
+        for (let daf = 2; daf <= m.dapim + 1; daf++) {
+          const midpoint = daf + 0.5;
+          if (midpoint >= startDafCursor - 0.000001 && midpoint < endDafCursor - 0.000001) dafList.push(daf);
+        }
+        weekObj.segments.push({
+          massechetId: m.id, name: m.name, block: m.block,
+          dapimCount: dafCount,
+          dafs: dafList,
+          fromDaf: dafList.length ? dafList[0] : Math.max(2, Math.round(startDafCursor)),
+          toDaf: dafList.length ? dafList[dafList.length - 1] : Math.max(2, Math.round(endDafCursor)),
+          isSiyum: finishesMassechet,
+          estHours: usedMin / 60
+        });
+        weekObj.plannedDapim += dafCount;
+        weekObj.plannedHours += usedMin / 60;
+        remDapim -= dafCount;
+        startDafCursor += dafCount;
+        weekRemainingMin -= usedMin;
+      }
+    });
+    if (weekObj.segments.length) weeks.push(weekObj);
+    return weeks;
+  }
+
+  let SCHEDULE = buildSchedule();
+
+  function refreshPlanTotals() {
+    TOTAL_DAPIM = Math.round(SCHEDULE.reduce((sum, week) => sum + week.plannedDapim, 0) * 1000) / 1000;
+    TOTAL_HOURS = SCHEDULE.reduce((sum, week) => sum + week.plannedHours, 0);
+  }
+  refreshPlanTotals();
+
+  // =========================================================================
+  // 3. ESTADO PERSISTENTE (LOCALSTORAGE)
+  // =========================================================================
+  let state = {
+    selectedWeek: 1,
+    weeks: {},
+    settings: null,
+    frozenWeeks: [],
+    independentSessions: []
+  };
+
+  function applySettingsFromState() {
+    if (!Array.isArray(state.independentSessions)) state.independentSessions = [];
+    APP_SETTINGS = normalizeSettings(state.settings);
+    state.settings = APP_SETTINGS;
+    MASSECHTOT_DATA = APP_SETTINGS.massechtot.map(m => ({ ...m, hours: m.dapim * m.minPerDaf / 60 }));
+    START_DATE = parseLocalDate(APP_SETTINGS.startDate);
+    SCHEDULE = buildSchedule(APP_SETTINGS, state.frozenWeeks || []);
+    if (!SCHEDULE.length) SCHEDULE = buildSchedule(APP_SETTINGS, []);
+    refreshPlanTotals();
+    state.selectedWeek = Math.max(1, Math.min(Number(state.selectedWeek || 1), SCHEDULE.length));
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.error("Erro ao salvar estado local:", e);
+    }
+    if (cloudReady && currentUser) {
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(() => {
+        cloudSaveTimer = null;
+        flushCloudSave();
+      }, 500);
+      setSyncStatus("Alterações pendentes...");
+    }
+  }
+
+  function getWeekState(weekNum) {
+    const scheduleWeek = SCHEDULE[weekNum - 1];
+    const sessionCount = scheduleWeek?.sessionsPerWeek || APP_SETTINGS.sessionsPerWeek;
+    if (!state.weeks[weekNum]) {
+      state.weeks[weekNum] = {
+        completed: false,
+        sessions: Array(sessionCount).fill(false),
+        actualDapim: null,
+        actualHours: null,
+        note: ""
+      };
+    } else if (!Array.isArray(state.weeks[weekNum].sessions) || state.weeks[weekNum].sessions.length !== sessionCount) {
+      const old = Array.isArray(state.weeks[weekNum].sessions) ? state.weeks[weekNum].sessions : [];
+      state.weeks[weekNum].sessions = Array.from({ length: sessionCount }, (_, i) => !!old[i]);
+    }
+    return state.weeks[weekNum];
+  }
+
+  // =========================================================================
+  // 4. FORMATAÇÃO E HELPERS
+  // =========================================================================
+  function fmtDate(d) {
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+
+  function fmtNum(n, dec = 1) {
+    return n.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  // Registro avulso: dapim únicos por Massechet, sem associação a semanas.
+  function populateIndependentMassechetSelect() {
+    const sel = document.getElementById("independentMassechet");
+    if (!sel) return;
+    const current = sel.value;
+    sel.innerHTML = MASSECHTOT_DATA.map(m => `<option value="${m.id}">${m.name} — ${m.dapim} dapim (daf 2–${m.dapim + 1})</option>`).join("");
+    if (current && MASSECHTOT_DATA.some(m => String(m.id) === current)) sel.value = current;
+    else if (MASSECHTOT_DATA.length) sel.value = String(MASSECHTOT_DATA[0].id);
+  }
+  // Fonte única de deduplicação: dapim avulsos + dapim atribuídos a semanas.
+  // Semanas antigas sem a lista explícita `dafs` permanecem como histórico legado.
+  function getWeeklyDafItems(week, ws) {
+    if (!week || !ws) return [];
+    const all = [];
+    (week.segments || []).forEach(seg => {
+      if (Array.isArray(seg.dafs)) seg.dafs.forEach(daf => all.push({ massechetId: Number(seg.massechetId), daf: Number(daf) }));
+    });
+    if (Array.isArray(ws.dafEntries)) return ws.dafEntries.map(x => ({ massechetId: Number(x.massechetId), daf: Number(x.daf) }));
+    if (ws.completed) return all;
+    const checked = (ws.sessions || []).filter(Boolean).length;
+    if (!checked) return [];
+    const ratio = checked / Math.max(1, ws.sessions.length);
+    const targetCount = Math.round((week.plannedDapim || 0) * ratio);
+    return all.slice(0, targetCount);
+  }
+  function weeklyDafSet(massechetId) {
+    const set = new Set();
+    SCHEDULE.forEach(week => {
+      const ws = getWeekState(week.weekNum);
+      getWeeklyDafItems(week, ws).forEach(x => {
+        if (Number(x.massechetId) === Number(massechetId)) set.add(Number(x.daf));
+      });
+    });
+    return set;
+  }
+  function independentDafSet(massechetId) {
+    const set = new Set(weeklyDafSet(massechetId));
+    (state.independentSessions || []).filter(x => Number(x.massechetId) === Number(massechetId)).forEach(x => (x.dafs || []).forEach(d => set.add(Number(d))));
+    return set;
+  }
+  function captureCompletedWeekDafs(weekNum) {
+    const week = SCHEDULE[Number(weekNum) - 1];
+    const ws = getWeekState(weekNum);
+    if (!week || !ws) return;
+    ws.dafEntries = [];
+    (week.segments || []).forEach(seg => (seg.dafs || []).forEach(daf => ws.dafEntries.push({ massechetId: Number(seg.massechetId), daf: Number(daf) })));
+  }
+  function previewIndependentStudy() {
+    const id = Number(document.getElementById("independentMassechet").value);
+    const m = MASSECHTOT_DATA.find(x => x.id === id);
+    const from = Number(document.getElementById("independentDafFrom").value);
+    const to = Number(document.getElementById("independentDafTo").value);
+    const minutes = Number(document.getElementById("independentMinutes").value);
+    const box = document.getElementById("independentStudyPreview");
+    if (!m || !Number.isInteger(from) || !Number.isInteger(to) || from < 2 || to < from || to > m.dapim + 1) {
+      box.textContent = m ? `Intervalo permitido: daf 2 até daf ${m.dapim + 1}.` : "Selecione uma Massechet.";
+      return;
+    }
+    const count = to - from + 1;
+    const used = independentDafSet(id);
+    const duplicates = Array.from({length:count},(_,i)=>from+i).filter(d=>used.has(d));
+    box.innerHTML = `${count} daf(s) no intervalo · ${minutes > 0 ? `${minutes} min (${(minutes/count).toFixed(1).replace('.',',')} min/daf)` : 'Informe o tempo'}${duplicates.length ? `<br><strong style="color:#b91c1c">Atenção: ${duplicates.length} daf(s) já constam do calendário ou do histórico avulso (${duplicates.join(', ')}). O registro será bloqueado para evitar duplicidade.</strong>` : '<br><span style="color:var(--success)">Nenhuma duplicidade detectada no calendário novo ou nos registros avulsos.</span>'}`;
+  }
+  function renderIndependentStudy() {
+    const sessions = [...(state.independentSessions || [])].sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+    const uniqueByMassechet = {};
+    let minutes = 0;
+    sessions.forEach(x=>{ minutes += Number(x.minutes)||0; uniqueByMassechet[x.massechetId] = (uniqueByMassechet[x.massechetId]||0) + (x.dafs||[]).length; });
+    const count = Object.values(uniqueByMassechet).reduce((a,b)=>a+b,0);
+    const hasLegacyWeeks = SCHEDULE.some(w => {
+      const ws = getWeekState(w.weekNum);
+      return !w.segments.every(seg => Array.isArray(seg.dafs)) && (ws.completed || (ws.sessions || []).some(Boolean));
+    });
+    document.getElementById("independentStudySummary").innerHTML = `<div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"><div class="kpi-card"><div class="kpi-label">Dapim avulsos únicos</div><div class="kpi-value">${count}</div></div><div class="kpi-card"><div class="kpi-label">Tempo registrado</div><div class="kpi-value">${fmtNum(minutes/60,1)} h</div></div><div class="kpi-card"><div class="kpi-label">Sessões avulsas</div><div class="kpi-value">${sessions.length}</div></div></div>${hasLegacyWeeks ? '<p class="muted" style="font-size:.82rem;margin-top:8px">Há semanas antigas com progresso agregado, sem identificação individual dos dapim. Esses dados foram preservados e não foram reinterpretados; a deduplicação exata vale para semanas registradas com a nova estrutura.</p>' : '<p class="muted" style="font-size:.82rem;margin-top:8px">Deduplicação ativa entre o calendário semanal e os registros avulsos: cada daf é contado uma única vez.</p>'}`;
+    const history = document.getElementById("independentStudyHistory");
+    history.innerHTML = sessions.length ? sessions.map(x=>{
+      const m=MASSECHTOT_DATA.find(z=>z.id===Number(x.massechetId));
+      const dafs=(x.dafs||[]).slice().sort((a,b)=>a-b);
+      const ranges=[]; dafs.forEach(d=>{const last=ranges[ranges.length-1];if(last&&d===last[1]+1)last[1]=d;else ranges.push([d,d]);});
+      const rangeText=ranges.map(r=>r[0]===r[1]?`דף ${r[0]}`:`דפים ${r[0]}–${r[1]}`).join(', ');
+      return `<div class="session-row"><div><strong>${m?m.name:'Massechet'} · ${x.date.split('-').reverse().join('/')}</strong><div class="muted" style="font-size:.83rem">${rangeText} · ${dafs.length} daf(s) · ${x.minutes} min · ${(x.minutes/dafs.length).toFixed(1).replace('.',',')} min/daf</div></div><button class="btn-secondary" type="button" onclick="deleteIndependentStudy('${x.id}')">Excluir</button></div>`;
+    }).join('') : '<div class="empty-state">Nenhum registro avulso ainda.</div>';
+  }
+  function addIndependentStudy(e) {
+    e.preventDefault();
+    const id=Number(document.getElementById("independentMassechet").value), m=MASSECHTOT_DATA.find(x=>x.id===id);
+    const from=Number(document.getElementById("independentDafFrom").value), to=Number(document.getElementById("independentDafTo").value);
+    const minutes=Number(document.getElementById("independentMinutes").value), date=document.getElementById("independentDate").value;
+    if(!m||!date||!Number.isInteger(from)||!Number.isInteger(to)||from<2||to<from||to>m.dapim+1||!Number.isInteger(minutes)||minutes<1) return alert("Confira a Massechet, o intervalo de dapim, a data e o tempo.");
+    const dafs=Array.from({length:to-from+1},(_,i)=>from+i), used=independentDafSet(id), duplicates=dafs.filter(d=>used.has(d));
+    if(duplicates.length) return alert(`Registro não realizado. Estes dapim já foram registrados em ${m.name}: ${duplicates.join(', ')}.`);
+    state.independentSessions.push({id:`avulso-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,massechetId:id,dafs,minutes,date,createdAt:Date.now()});
+    saveState(); updateDashboard();
+    document.getElementById("independentStudyForm").reset();
+    document.getElementById("independentDate").value=new Date().toISOString().slice(0,10);
+    populateIndependentMassechetSelect(); previewIndependentStudy();
+  }
+  function deleteIndependentStudy(id) {
+    if(!confirm("Excluir este registro avulso? O progresso e as projeções serão recalculados.")) return;
+    state.independentSessions=(state.independentSessions||[]).filter(x=>x.id!==id);
+    saveState(); updateDashboard();
+  }
+
+  // =========================================================================
+  // 5. CÁLCULO DE MÉTRICAS E RENDERIZAÇÃO GERAL
+  // =========================================================================
+  function updateDashboard() {
+    let completedWeeksCount = 0;
+    let totalDapimDone = 0;
+    let totalHoursDone = 0;
+    let totalPlannedHoursCompletedWeeks = 0;
+
+    // Progresso por bloco e por Massechet
+    const blockStats = { 3: { dapimTotal: 0, dapimDone: 0, hoursTotal: 0, hoursDone: 0 }, 1: { dapimTotal: 0, dapimDone: 0, hoursTotal: 0, hoursDone: 0 }, 4: { dapimTotal: 0, dapimDone: 0, hoursTotal: 0, hoursDone: 0 }, 2: { dapimTotal: 0, dapimDone: 0, hoursTotal: 0, hoursDone: 0 } };
+    SCHEDULE.forEach(w => w.segments.forEach(seg => {
+      blockStats[seg.block].dapimTotal += seg.dapimCount;
+      blockStats[seg.block].hoursTotal += seg.estHours;
+    }));
+
+    const massechetProgress = {};
+    const exactWeeklyByMassechet = {};
+    const legacyWeeklyByMassechet = {};
+    MASSECHTOT_DATA.forEach(m => {
+      massechetProgress[m.id] = 0;
+      exactWeeklyByMassechet[m.id] = new Set();
+      legacyWeeklyByMassechet[m.id] = 0;
+    });
+
+    SCHEDULE.forEach(w => {
+      const ws = getWeekState(w.weekNum);
+      const checkedSessions = (ws.sessions || []).filter(Boolean).length;
+      const ratio = ws.completed ? 1 : checkedSessions / Math.max(1, (ws.sessions || []).length);
+      if (ratio <= 0) return;
+      if (ws.completed) completedWeeksCount++;
+      const wHours = ws.actualHours !== null && ws.actualHours !== "" ? Number(ws.actualHours) : w.plannedHours * ratio;
+      totalHoursDone += wHours;
+      totalPlannedHoursCompletedWeeks += w.plannedHours * ratio;
+
+      w.segments.forEach(seg => {
+        const hasExactDafs = Array.isArray(seg.dafs);
+        if (hasExactDafs) {
+          const weekItems = getWeeklyDafItems(w, ws);
+          weekItems.forEach(item => {
+            if (Number(item.massechetId) === Number(seg.massechetId)) exactWeeklyByMassechet[seg.massechetId].add(Number(item.daf));
+          });
+        } else {
+          // Dados de semanas antigas: preserva o progresso agregado sem inventar dapim individuais.
+          legacyWeeklyByMassechet[seg.massechetId] += Number(seg.dapimCount || 0) * ratio;
+        }
+      });
+    });
+
+    let independentMinutes = 0;
+    const manualByMassechet = {};
+    (state.independentSessions || []).forEach(x => {
+      independentMinutes += Number(x.minutes) || 0;
+      if (!manualByMassechet[x.massechetId]) manualByMassechet[x.massechetId] = new Set();
+      (x.dafs || []).forEach(d => manualByMassechet[x.massechetId].add(Number(d)));
+    });
+
+    MASSECHTOT_DATA.forEach(m => {
+      const exactUnion = new Set(exactWeeklyByMassechet[m.id]);
+      (manualByMassechet[m.id] || new Set()).forEach(d => exactUnion.add(d));
+      const exactCount = exactUnion.size;
+      const legacyCount = legacyWeeklyByMassechet[m.id] || 0;
+      // Deduplicação exata entre calendário novo e registro avulso. O legado continua
+      // agregado porque não contém identificação de daf; não é reinterpretado.
+      const effective = Math.min(m.dapim, legacyCount + exactCount);
+      massechetProgress[m.id] = effective;
+      blockStats[m.block].dapimDone += effective;
+      blockStats[m.block].hoursDone += effective * m.minPerDaf / 60;
+    });
+
+    totalDapimDone = MASSECHTOT_DATA.reduce((sum,m)=>sum+Math.min(m.dapim,massechetProgress[m.id]||0),0);
+    totalHoursDone += independentMinutes / 60;
+    totalDapimDone = Math.min(TOTAL_DAPIM, totalDapimDone);
+    const dapimLeft = Math.max(0, TOTAL_DAPIM - totalDapimDone);
+    const hoursLeft = Math.max(0, TOTAL_HOURS - totalHoursDone);
+    const pct = (totalDapimDone / TOTAL_DAPIM) * 100;
+
+    // Conta Massechtot 100% concluídas
+    let massechtotDoneCount = 0;
+    MASSECHTOT_DATA.forEach(m => {
+      if (massechetProgress[m.id] >= m.dapim - 0.15) massechtotDoneCount++;
+    });
+
+    // Atualiza KPIs
+    document.getElementById("kpiPct").textContent = `${fmtNum(pct, 1)}%`;
+    document.getElementById("kpiDapimDone").textContent = Math.round(totalDapimDone).toLocaleString("pt-BR");
+    document.getElementById("kpiDapimLeft").textContent = Math.round(dapimLeft).toLocaleString("pt-BR");
+
+    document.getElementById("kpiHoursDone").textContent = `${fmtNum(totalHoursDone, 1)} h`;
+    document.getElementById("kpiHoursLeft").textContent = `${fmtNum(hoursLeft, 1)} h`;
+    document.getElementById("kpiDapimTotal").textContent = TOTAL_DAPIM.toLocaleString("pt-BR");
+    document.getElementById("kpiHoursGoal").textContent = fmtNum(TOTAL_HOURS, 1);
+    document.getElementById("dashboardSummary").textContent = `Plano A · ${MASSECHTOT_DATA.length} Massechtot · ${TOTAL_DAPIM.toLocaleString("pt-BR")} dapim · ${fmtNum(TOTAL_HOURS, 1)}h · Início: ${fmtDate(START_DATE)} · ${SCHEDULE.length} semanas`;
+    document.getElementById("calendarTabLabel").textContent = `🗓️ Calendário Completo (${SCHEDULE.length} Semanas)`;
+    document.getElementById("calendarSessionsHeading").textContent = "Sessões marcadas";
+    document.getElementById("massechetTotals").textContent = `Total: ${TOTAL_DAPIM.toLocaleString("pt-BR")} dapim · ${fmtNum(TOTAL_HOURS, 1)} horas`;
+
+    document.getElementById("kpiWeeksDone").textContent = `${completedWeeksCount} / ${SCHEDULE.length}`;
+    document.getElementById("kpiWeeksLeft").textContent = `${SCHEDULE.length - completedWeeksCount} semanas`;
+    document.getElementById("kpiMassechtotDone").textContent = massechtotDoneCount;
+
+    document.getElementById("mainProgressFill").style.width = `${pct}%`;
+    document.getElementById("progressSummaryText").textContent =
+      `${fmtNum(pct, 1)}% concluído · Faltam ${Math.round(dapimLeft).toLocaleString("pt-BR")} dapim (${fmtNum(hoursLeft, 1)}h)`;
+
+    // Previsão Dinâmica de Siyum
+    const weeksLeft = SCHEDULE.length - completedWeeksCount;
+    const baseEnd = SCHEDULE[SCHEDULE.length - 1].endDate;
+    const recent = [...(state.independentSessions || [])].sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt).slice(0,8);
+    const recentDafCount = recent.reduce((sum,x)=>sum+(x.dafs||[]).length,0);
+    const recentMinutes = recent.reduce((sum,x)=>sum+(Number(x.minutes)||0),0);
+    const adaptiveMinPerDaf = recentDafCount && recentMinutes ? recentMinutes/recentDafCount : null;
+    const remainingEstimatedHours = MASSECHTOT_DATA.reduce((sum,m)=>{
+      const calibratedMin = adaptiveMinPerDaf ? (m.minPerDaf + adaptiveMinPerDaf) / 2 : m.minPerDaf;
+      return sum + Math.max(0,m.dapim-(massechetProgress[m.id]||0))*calibratedMin/60;
+    },0);
+    let forecastDate = baseEnd;
+    if (recent.length && adaptiveMinPerDaf && totalDapimDone < TOTAL_DAPIM) {
+      const weeksNeeded = remainingEstimatedHours / Math.max(0.5, APP_SETTINGS.weeklyHours);
+      forecastDate = new Date(); forecastDate.setHours(12,0,0,0); forecastDate.setDate(forecastDate.getDate()+Math.ceil(weeksNeeded*7));
+    }
+    document.getElementById("kpiForecastDate").textContent = fmtDate(forecastDate);
+    document.getElementById("kpiPaceNote").textContent = recent.length
+      ? `Meta adaptativa: ${fmtNum(adaptiveMinPerDaf,1)} min/daf (últimas ${recent.length} sessões avulsas) · ${fmtNum(remainingEstimatedHours,1)}h estimadas restantes`
+      : completedWeeksCount > 0 && totalHoursDone > 0
+        ? `Ritmo real: ${fmtNum(totalHoursDone / completedWeeksCount, 1)}h/sem · Faltam ${weeksLeft} semanas`
+        : `Ritmo planejado: ${fmtNum(APP_SETTINGS.weeklyHours, 1)}h/sem (${APP_SETTINGS.sessionsPerWeek} sessões)`;
+
+    // Renderiza os 4 Blocos na ordem oficial 3 -> 1 -> 4 -> 2
+    const officialOrder = [3, 1, 4, 2];
+    const strip = document.getElementById("blocksStrip");
+    strip.innerHTML = officialOrder.map((bId, idx) => {
+      const meta = BLOCKS_META[bId];
+      const st = blockStats[bId];
+      const bPct = st.dapimTotal > 0 ? Math.min(100, (st.dapimDone / st.dapimTotal) * 100) : 0;
+      return `
+        <div class="block-pill">
+          <div class="block-pill-top">
+            <span>${idx + 1}º: ${meta.name}</span>
+            <span>${fmtNum(bPct, 0)}%</span>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">
+            ${Math.round(st.dapimDone)} / ${st.dapimTotal} dapim · ${fmtNum(st.hoursDone, 1)} / ${fmtNum(st.hoursTotal, 0)}h
+          </div>
+          <div class="mini-bar"><div style="width:${bPct}%"></div></div>
+        </div>
+      `;
+    }).join("");
+
+    populateIndependentMassechetSelect();
+    renderIndependentStudy();
+    renderFocusWeek();
+    renderCalendarTable();
+    renderMassechtotTable(massechetProgress);
+    renderSettingsPanel();
+    renderReports();
+  }
+
+  // =========================================================================
+  // 6. SEMANA ATUAL & CHECKLIST
+  // =========================================================================
+  function populateWeekSelector() {
+    const sel = document.getElementById("weekSelector");
+    sel.innerHTML = SCHEDULE.map(w => {
+      const ws = getWeekState(w.weekNum);
+      const mark = ws.completed ? "✅ " : "";
+      const mainMass = w.segments.map(s => s.name).join(" + ");
+      return `<option value="${w.weekNum}">${mark}Semana ${w.weekNum} (${fmtDate(w.startDate)}) — ${mainMass}</option>`;
+    }).join("");
+    sel.value = state.selectedWeek;
+  }
+
+  function selectFocusWeek(weekNum) {
+    state.selectedWeek = Number(weekNum);
+    saveState();
+    renderFocusWeek();
+  }
+
+  function renderFocusWeek() {
+    populateWeekSelector();
+    const w = SCHEDULE[state.selectedWeek - 1];
+    if (!w) return;
+    const ws = getWeekState(w.weekNum);
+
+    document.getElementById("focusWeekTitle").textContent =
+      `Semana ${w.weekNum} (${fmtDate(w.startDate)} – ${fmtDate(w.endDate)})`;
+
+    // Metas da semana
+    document.getElementById("focusWeekHoursLabel").textContent =
+      `Meta planejada para esta semana (${fmtNum(w.plannedHours, 1)}h):`;
+    const targetsHtml = w.segments.map(seg => {
+      const bMeta = BLOCKS_META[seg.block];
+      const siyumTag = seg.isSiyum ? ` <strong>🏆 Siyum!</strong>` : "";
+      return `
+        <div style="padding:10px 12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:8px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span class="badge ${bMeta.badge}">Bloco ${seg.block}</span>
+            <span class="heb" style="font-size:1.15rem; margin:0 8px;">${seg.name}</span>
+            <span>Dapim ${seg.fromDaf} a ${seg.toDaf} (~${fmtNum(seg.dapimCount, 1)} dapim)${siyumTag}</span>
+          </div>
+          <div style="font-weight:700; color:var(--primary);">${fmtNum(seg.estHours, 1)} horas</div>
+        </div>
+      `;
+    }).join("");
+    document.getElementById("focusWeekTargets").innerHTML = targetsHtml;
+
+    // 6 sessões; a duração média é ajustada na última semana parcial.
+    const dayLabels = ["Dia 1 (Dom)", "Dia 2 (Seg)", "Dia 3 (Ter)", "Dia 4 (Qua)", "Dia 5 (Qui)", "Dia 6 (Sex)"];
+    const sessionHours = w.plannedHours / Math.max(1, w.sessionsPerWeek || APP_SETTINGS.sessionsPerWeek);
+    const checklistCaption = document.querySelector("#tab-focus .card");
+    const checklistLine = checklistCaption?.querySelector('div[style*="font-weight:700"]');
+    if (checklistLine) checklistLine.textContent = `Checklist Semanal — ${w.sessionsPerWeek || APP_SETTINGS.sessionsPerWeek} Sessões (Guemará com Rashi):`;
+    const sessionsHtml = ws.sessions.map((checked, idx) => `
+      <label class="session-box ${checked ? "checked" : ""}">
+        <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSession(${idx})" />
+        <div>
+          <div>${dayLabels[idx]}</div>
+          <div style="font-size:0.78rem; opacity:0.85;">${fmtNum(sessionHours, 1)}h</div>
+        </div>
+      </label>
+    `).join("");
+    document.getElementById("sessionsGrid").innerHTML = sessionsHtml;
+
+    // Botão concluir semana
+    const btn = document.getElementById("toggleWeekDoneBtn");
+    if (ws.completed) {
+      btn.textContent = "↩️ Reabrir Semana (Desmarcar Concluída)";
+      btn.className = "btn-secondary";
+    } else {
+      btn.textContent = "✅ Marcar Semana como Concluída";
+      btn.className = "btn-success";
+    }
+
+    // Inputs de registro real
+    document.getElementById("actualDapimInput").value = ws.actualDapim !== null ? ws.actualDapim : "";
+    document.getElementById("actualHoursInput").value = ws.actualHours !== null ? ws.actualHours : "";
+    document.getElementById("weekNoteInput").value = ws.note || "";
+
+    // Calibração acumulada até a semana selecionada
+    let planDap = 0, planHr = 0, actDap = 0, actHr = 0;
+    for (let i = 1; i <= w.weekNum; i++) {
+      const item = SCHEDULE[i - 1];
+      const st = getWeekState(i);
+      planDap += item.plannedDapim;
+      planHr += item.plannedHours;
+      if (st.completed) {
+        actDap += st.actualDapim !== null && st.actualDapim !== "" ? Number(st.actualDapim) : item.plannedDapim;
+        actHr += st.actualHours !== null && st.actualHours !== "" ? Number(st.actualHours) : item.plannedHours;
+      }
+    }
+    document.getElementById("calPlanned").textContent = `${Math.round(planDap)} dapim / ${fmtNum(planHr, 1)}h`;
+    document.getElementById("calActual").textContent = `${Math.round(actDap)} dapim / ${fmtNum(actHr, 1)}h`;
+  }
+
+  function toggleSession(idx) {
+    const ws = getWeekState(state.selectedWeek);
+    ws.sessions[idx] = !ws.sessions[idx];
+    // O status acompanha o checklist: desmarcar uma sessão reabre a semana.
+    ws.completed = ws.sessions.every(Boolean);
+    if (ws.completed) captureCompletedWeekDafs(state.selectedWeek);
+    else delete ws.dafEntries;
+    saveState();
+    updateDashboard();
+  }
+
+  function toggleCurrentWeekComplete() {
+    toggleWeekCompleteByNum(state.selectedWeek, true);
+  }
+
+  function toggleWeekCompleteByNum(weekNum, advanceIfDone = false) {
+    const ws = getWeekState(weekNum);
+    ws.completed = !ws.completed;
+    if (ws.completed) {
+      ws.sessions = Array(ws.sessions.length).fill(true);
+      captureCompletedWeekDafs(weekNum);
+      if (advanceIfDone && weekNum < SCHEDULE.length) {
+        state.selectedWeek = weekNum + 1;
+      }
+    } else {
+      delete ws.dafEntries;
+    }
+    saveState();
+    updateDashboard();
+  }
+
+  function saveWeekActuals() {
+    const ws = getWeekState(state.selectedWeek);
+    const dapVal = document.getElementById("actualDapimInput").value;
+    const hrVal = document.getElementById("actualHoursInput").value;
+    const noteVal = document.getElementById("weekNoteInput").value;
+
+    ws.actualDapim = dapVal !== "" ? Number(dapVal) : null;
+    ws.actualHours = hrVal !== "" ? Number(hrVal) : null;
+    ws.note = noteVal;
+
+    saveState();
+    updateDashboard();
+    alert("Registro real salvo com sucesso!");
+  }
+
+  // =========================================================================
+  // 7. TABELA DAS 104 SEMANAS
+  // =========================================================================
+  function renderCalendarTable() {
+    const blockFilter = document.getElementById("filterBlock").value;
+    const statusFilter = document.getElementById("filterStatus").value;
+    const query = document.getElementById("searchMassechet").value.trim().toLowerCase();
+
+    const tbody = document.getElementById("calendarBody");
+    const rows = SCHEDULE.filter(w => {
+      const ws = getWeekState(w.weekNum);
+      if (blockFilter !== "ALL" && !w.segments.some(s => String(s.block) === blockFilter)) return false;
+      if (statusFilter === "DONE" && !ws.completed) return false;
+      if (statusFilter === "PENDING" && ws.completed) return false;
+      if (query && !w.segments.some(s => s.name.toLowerCase().includes(query))) return false;
+      return true;
+    }).map(w => {
+      const ws = getWeekState(w.weekNum);
+      const firstBlock = w.segments[0].block;
+      const bMeta = BLOCKS_META[firstBlock];
+      const sessionsCount = ws.sessions.filter(Boolean).length;
+      const sessionsPerWeek = w.sessionsPerWeek || APP_SETTINGS.sessionsPerWeek;
+
+      const targetsStr = w.segments.map(s => {
+        const siyum = s.isSiyum ? " 🏆" : "";
+        return `<span class="target-pill"><span class="heb">${s.name}</span> (${s.fromDaf}–${s.toDaf}${siyum})</span>`;
+      }).join("");
+
+      const realStr = (ws.actualDapim !== null || ws.actualHours !== null)
+        ? `${ws.actualDapim ?? Math.round(w.plannedDapim)}d / ${ws.actualHours ?? fmtNum(w.plannedHours, 1)}h`
+        : "—";
+
+      const rowClass = ws.completed ? "week-done" : (w.weekNum === state.selectedWeek ? "week-current" : "");
+
+      return `
+        <tr class="${rowClass}">
+          <td><strong>#${w.weekNum}</strong></td>
+          <td style="white-space:nowrap;">${fmtDate(w.startDate)} – ${fmtDate(w.endDate)}</td>
+          <td><span class="badge ${bMeta.badge}">Bloco ${firstBlock}</span></td>
+          <td>${targetsStr}${ws.note ? `<div style="font-size:0.78rem; color:#475569; margin-top:3px;">📝 ${ws.note}</div>` : ""}</td>
+          <td>${fmtNum(w.plannedDapim, 1)}</td>
+          <td>${fmtNum(w.plannedHours, 1)}h</td>
+          <td>${sessionsCount}/${sessionsPerWeek}</td>
+          <td>${realStr}</td>
+          <td class="no-print" style="white-space:nowrap;">
+            <button class="check-week-btn ${ws.completed ? "btn-success" : "btn-secondary"}" onclick="toggleWeekCompleteByNum(${w.weekNum}, false)">
+              ${ws.completed ? "✔ Concluída" : "Marcar"}
+            </button>
+            <button class="check-week-btn btn-secondary" title="Abrir semana" onclick="openWeekFromTable(${w.weekNum})">🔍</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    tbody.innerHTML = rows || `<tr><td colspan="9" style="text-align:center; padding:20px;">Nenhuma semana encontrada para este filtro.</td></tr>`;
+  }
+
+  function openWeekFromTable(weekNum) {
+    state.selectedWeek = weekNum;
+    saveState();
+    switchTab("focus", document.querySelector(".tab-btn"));
+    renderFocusWeek();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // =========================================================================
+  // 8. TABELA DAS 37 MASSECHTOT
+  // =========================================================================
+  function renderMassechtotTable(massechetProgress) {
+    const tbody = document.getElementById("massechtotBody");
+    const planByMassechet = {};
+    SCHEDULE.forEach(w => w.segments.forEach(seg => {
+      if (!planByMassechet[seg.massechetId]) planByMassechet[seg.massechetId] = { dapim: 0, hours: 0 };
+      planByMassechet[seg.massechetId].dapim += seg.dapimCount;
+      planByMassechet[seg.massechetId].hours += seg.estHours;
+    }));
+    tbody.innerHTML = MASSECHTOT_DATA.map((m, idx) => {
+      const bMeta = BLOCKS_META[m.block];
+      const planned = planByMassechet[m.id] || { dapim: 0, hours: 0 };
+      const plannedDapim = planned.dapim;
+      const done = Math.min(plannedDapim, massechetProgress[m.id] || 0);
+      const pct = plannedDapim > 0 ? (done / plannedDapim) * 100 : 100;
+      const weeksEst = planned.hours / APP_SETTINGS.weeklyHours;
+
+      return `
+        <tr class="${pct >= 99.5 ? "week-done" : ""}">
+          <td>${idx + 1}</td>
+          <td><span class="badge ${bMeta.badge}">Bloco ${m.block}</span></td>
+          <td><span class="heb" style="font-size:1.1rem;">${m.name}</span></td>
+          <td>${fmtNum(plannedDapim, 1)}</td>
+          <td>${fmtNum(m.minPerDaf, m.minPerDaf % 1 === 0 ? 0 : 1)} min</td>
+          <td><strong>${fmtNum(m.difficulty, m.difficulty % 1 === 0 ? 0 : 1)}/10</strong></td>
+          <td><strong>${fmtNum(planned.hours, 1)} h</strong></td>
+          <td>~${fmtNum(weeksEst, 1)} sem.</td>
+          <td style="min-width:140px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
+              <span>${Math.round(done)}/${fmtNum(plannedDapim, 1)}</span>
+              <strong>${fmtNum(pct, 0)}%</strong>
+            </div>
+            <div class="mini-bar"><div style="width:${pct}%"></div></div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  // =========================================================================
+  // 9. RELATORIOS QUINZENAIS
+  // Cada relatório reúne duas semanas consecutivas do cronograma.
+  // Quando não há registro manual, a conclusão/checklist fornece apenas uma estimativa.
+  function getReportWeekMetrics(week) {
+    const ws = getWeekState(week.weekNum);
+    const checked = (ws.sessions || []).filter(Boolean).length;
+    const sessionTotal = Math.max(1, (ws.sessions || []).length);
+    const ratio = checked / sessionTotal;
+    const hasDapimRecord = ws.actualDapim !== null && ws.actualDapim !== "" && Number.isFinite(Number(ws.actualDapim));
+    const hasHoursRecord = ws.actualHours !== null && ws.actualHours !== "" && Number.isFinite(Number(ws.actualHours));
+    const dapim = hasDapimRecord ? Number(ws.actualDapim) : (ws.completed ? week.plannedDapim : week.plannedDapim * ratio);
+    const hours = hasHoursRecord ? Number(ws.actualHours) : (ws.completed ? week.plannedHours : week.plannedHours * ratio);
+    return {
+      dapim: Math.max(0, dapim), hours: Math.max(0, hours), checked,
+      sessionTotal, completed: !!ws.completed,
+      hasActivity: weekHasActivity(ws),
+      estimated: !(hasDapimRecord && hasHoursRecord) && (ws.completed || checked > 0),
+      note: (ws.note || "").trim()
+    };
+  }
+
+  function renderReports() {
+    const overview = document.getElementById("reportsOverview");
+    const history = document.getElementById("reportsHistory");
+    if (!overview || !history || !SCHEDULE.length) return;
+
+    const today = new Date();
+    today.setHours(23, 59, 59, 999);
+    const elapsedPeriods = [];
+    for (let i = 0; i < SCHEDULE.length; i += 2) {
+      const weeks = SCHEDULE.slice(i, i + 2);
+      if (!weeks.length || weeks[0].startDate > today) continue;
+      const metrics = weeks.map(getReportWeekMetrics);
+      const report = {
+        number: Math.floor(i / 2) + 1,
+        weeks,
+        startDate: weeks[0].startDate,
+        endDate: weeks[weeks.length - 1].endDate,
+        plannedDapim: weeks.reduce((sum, w) => sum + w.plannedDapim, 0),
+        plannedHours: weeks.reduce((sum, w) => sum + w.plannedHours, 0),
+        dapim: metrics.reduce((sum, m) => sum + m.dapim, 0),
+        hours: metrics.reduce((sum, m) => sum + m.hours, 0),
+        sessions: metrics.reduce((sum, m) => sum + m.checked, 0),
+        sessionTarget: metrics.reduce((sum, m) => sum + m.sessionTotal, 0),
+        completedWeeks: metrics.filter(m => m.completed).length,
+        active: metrics.some(m => m.hasActivity),
+        estimated: metrics.some(m => m.estimated),
+        notes: metrics.map((m, idx) => m.note ? `Semana ${weeks[idx].weekNum}: ${m.note}` : "").filter(Boolean)
+      };
+      report.pct = report.plannedDapim > 0 ? Math.min(100, report.dapim / report.plannedDapim * 100) : 0;
+      const periodEndOfDay = new Date(report.endDate);
+      periodEndOfDay.setHours(23, 59, 59, 999);
+      report.closed = periodEndOfDay < today;
+      elapsedPeriods.push(report);
+    }
+
+    if (!elapsedPeriods.length) {
+      const firstDate = SCHEDULE[0].startDate;
+      overview.innerHTML = `<div class="report-empty">O primeiro relatório quinzenal será aberto em <strong>${fmtDate(firstDate)}</strong>, quando começar o cronograma.</div>`;
+      history.innerHTML = "";
+      return;
+    }
+
+    const totalElapsedDapim = elapsedPeriods.reduce((sum, r) => sum + r.dapim, 0);
+    const elapsedWeeks = SCHEDULE.filter(w => w.startDate <= today).length;
+    const avgWeekly = elapsedWeeks > 0 ? totalElapsedDapim / elapsedWeeks : 0;
+    const doneAll = Math.min(TOTAL_DAPIM, totalElapsedDapim);
+    const remaining = Math.max(0, TOTAL_DAPIM - doneAll);
+    let forecastText = "Ainda não há dados suficientes para estimar a data de conclusão.";
+    if (avgWeekly > 0 && remaining > 0) {
+      const projected = new Date(today);
+      projected.setDate(projected.getDate() + Math.ceil(remaining / avgWeekly * 7));
+      forecastText = `Mantido o ritmo médio de ${fmtNum(avgWeekly, 1)} dapim/semana, a conclusão estimada seria em ${fmtDate(projected)}.`;
+    } else if (remaining <= 0) {
+      forecastText = "O total planejado de dapim já foi alcançado.";
+    }
+
+    const latest = elapsedPeriods[elapsedPeriods.length - 1];
+    const previous = elapsedPeriods.length > 1 ? elapsedPeriods[elapsedPeriods.length - 2] : null;
+    let comparison = "A comparação ficará disponível após o segundo relatório.";
+    if (previous) {
+      const deltaDapim = latest.dapim - previous.dapim;
+      const deltaHours = latest.hours - previous.hours;
+      comparison = `${deltaDapim >= 0 ? "+" : ""}${fmtNum(deltaDapim, 1)} dapim e ${deltaHours >= 0 ? "+" : ""}${fmtNum(deltaHours, 1)}h em relação ao período anterior.`;
+    }
+
+    overview.innerHTML = `
+      <div class="reports-grid">
+        <div class="report-kpi"><div class="report-kpi-label">Dapim registrados / estimados</div><div class="report-kpi-value">${fmtNum(doneAll, 1)}</div><div class="report-kpi-sub">de ${fmtNum(TOTAL_DAPIM, 0)} dapim no plano</div></div>
+        <div class="report-kpi"><div class="report-kpi-label">Média acumulada</div><div class="report-kpi-value">${fmtNum(avgWeekly, 1)}</div><div class="report-kpi-sub">dapim por semana transcorrida</div></div>
+        <div class="report-kpi"><div class="report-kpi-label">${latest.closed ? "Última quinzena" : "Quinzena atual"}</div><div class="report-kpi-value">${fmtNum(latest.dapim, 1)} dapim</div><div class="report-kpi-sub">${fmtNum(latest.hours, 1)} horas · ${latest.sessions}/${latest.sessionTarget} sessões</div></div>
+      </div>
+      <div class="report-detail"><strong>Comparação:</strong> ${comparison}</div>
+      <div class="report-detail"><strong>Previsão:</strong> ${forecastText}</div>
+    `;
+
+    history.innerHTML = [...elapsedPeriods].reverse().map((r, idx, arr) => {
+      const prev = elapsedPeriods[elapsedPeriods.indexOf(r) - 1];
+      const delta = prev ? r.dapim - prev.dapim : null;
+      const status = r.closed ? "Relatório fechado" : "Quinzena em andamento";
+      const statusClass = r.closed ? "report-status closed" : "report-status";
+      const notesHtml = r.notes.length ? `<div class="report-note"><strong>Observações:</strong><br>${r.notes.map(n => escapeReportText(n)).join("<br>")}</div>` : "";
+      const activityText = r.active ? `${r.completedWeeks}/${r.weeks.length} semanas concluídas` : "Nenhuma atividade registrada";
+      const estimateText = r.estimated ? "Inclui estimativas calculadas pelo checklist ou pela conclusão da semana." : "Valores baseados nos registros reais informados.";
+      return `
+        <section class="report-period">
+          <div class="report-period-head"><div><div class="report-period-title">Relatório ${String(r.number).padStart(2, "0")} · ${fmtDate(r.startDate)} – ${fmtDate(r.endDate)}</div><div class="report-detail">Semanas ${r.weeks[0].weekNum}–${r.weeks[r.weeks.length - 1].weekNum} · ${activityText}</div></div><span class="${statusClass}">${status}</span></div>
+          <div class="reports-grid">
+            <div class="report-kpi"><div class="report-kpi-label">Dapim</div><div class="report-kpi-value">${fmtNum(r.dapim, 1)}</div><div class="report-kpi-sub">Meta: ${fmtNum(r.plannedDapim, 1)}</div></div>
+            <div class="report-kpi"><div class="report-kpi-label">Horas</div><div class="report-kpi-value">${fmtNum(r.hours, 1)}h</div><div class="report-kpi-sub">Meta: ${fmtNum(r.plannedHours, 1)}h</div></div>
+            <div class="report-kpi"><div class="report-kpi-label">Sessões</div><div class="report-kpi-value">${r.sessions}/${r.sessionTarget}</div><div class="report-kpi-sub">${r.completedWeeks} de ${r.weeks.length} semanas concluídas</div></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:10px; font-size:0.82rem;"><strong>Execução da meta de dapim</strong><strong>${fmtNum(r.pct, 0)}%</strong></div>
+          <div class="report-progress"><div style="width:${r.pct}%"></div></div>
+          <div class="report-detail">${estimateText}${delta !== null ? ` Variação em relação à quinzena anterior: ${delta >= 0 ? "+" : ""}${fmtNum(delta, 1)} dapim.` : ""}</div>
+          ${notesHtml}
+        </section>`;
+    }).join("");
+  }
+
+  function escapeReportText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  }
+
+  // =========================================================================
+  // 10. CONFIGURAÇÕES EDITÁVEIS — HISTÓRICO PRESERVADO (OPÇÃO B)
+  // =========================================================================
+  function renderSettingsPanel() {
+    if (!document.getElementById("settingsMassechtotBody")) return;
+    document.getElementById("cfgWeeklyHours").value = APP_SETTINGS.weeklyHours;
+    document.getElementById("cfgSessions").value = APP_SETTINGS.sessionsPerWeek;
+    document.getElementById("cfgStartDate").value = APP_SETTINGS.startDate;
+    const hasActivity = Object.values(state.weeks || {}).some(weekHasActivity);
+    document.getElementById("cfgStartDate").disabled = hasActivity;
+    document.getElementById("cfgStartDateNote").textContent = hasActivity
+      ? "A data inicial fica bloqueada depois que o estudo começa, para não deslocar as datas do histórico já registrado."
+      : "Você pode alterar a data inicial enquanto ainda não houver semanas iniciadas.";
+    document.getElementById("settingsMassechtotBody").innerHTML = [...APP_SETTINGS.massechtot]
+      .sort((a, b) => a.order - b.order).map(m => `
+        <tr>
+          <td><input aria-label="Ordem de ${m.name}" id="cfg-order-${m.id}" type="number" min="1" max="37" step="1" value="${m.order}" style="width:68px;"></td>
+          <td><span class="heb">${m.name}</span></td>
+          <td><select id="cfg-block-${m.id}" aria-label="Bloco de ${m.name}" style="min-width:82px;">
+            ${[1,2,3,4].map(b => `<option value="${b}" ${m.block === b ? "selected" : ""}>${b}</option>`).join("")}
+          </select></td>
+          <td><input aria-label="Dapim de ${m.name}" id="cfg-dapim-${m.id}" type="number" min="1" max="500" step="1" value="${m.dapim}" style="width:82px;"></td>
+          <td><input aria-label="Minutos por daf de ${m.name}" id="cfg-min-${m.id}" type="number" min="1" max="180" step="0.1" value="${m.minPerDaf}" style="width:88px;"></td>
+          <td><input aria-label="Dificuldade de ${m.name}" id="cfg-diff-${m.id}" type="number" min="0" max="10" step="0.5" value="${m.difficulty}" style="width:88px;"></td>
+        </tr>`).join("");
+  }
+
+  function resetSettingsDraft() {
+    renderSettingsPanel();
+    document.getElementById("settingsMessage").textContent = "Alterações descartadas. Os valores salvos continuam ativos.";
+  }
+
+  function weekHasActivity(ws) {
+    return !!(ws && (ws.completed || (ws.sessions || []).some(Boolean) || (ws.actualDapim != null && ws.actualDapim !== "") || (ws.actualHours != null && ws.actualHours !== "") || !!ws.note));
+  }
+
+  function saveSettings() {
+    const weeklyHours = Number(document.getElementById("cfgWeeklyHours").value);
+    const sessionsPerWeek = Number(document.getElementById("cfgSessions").value);
+    const startDate = document.getElementById("cfgStartDate").value || APP_SETTINGS.startDate;
+    if (!Number.isFinite(weeklyHours) || weeklyHours < 1 || weeklyHours > 80) return alert("A meta semanal deve estar entre 1 e 80 horas.");
+    if (!Number.isInteger(sessionsPerWeek) || sessionsPerWeek < 1 || sessionsPerWeek > 6) return alert("Escolha entre 1 e 6 sessões por semana.");
+
+    const nextMassechtot = APP_SETTINGS.massechtot.map(m => {
+      const order = Number(document.getElementById(`cfg-order-${m.id}`).value);
+      const block = Number(document.getElementById(`cfg-block-${m.id}`).value);
+      const dapim = Number(document.getElementById(`cfg-dapim-${m.id}`).value);
+      const minPerDaf = Number(document.getElementById(`cfg-min-${m.id}`).value);
+      const difficulty = Number(document.getElementById(`cfg-diff-${m.id}`).value);
+      return { ...m, order, block, dapim, minPerDaf, difficulty };
+    });
+    const orders = nextMassechtot.map(m => m.order);
+    if (nextMassechtot.some(m => !Number.isInteger(m.order) || m.order < 1 || m.order > 37) || new Set(orders).size !== 37) return alert("A ordem deve conter números únicos de 1 a 37.");
+    if (nextMassechtot.some(m => ![1,2,3,4].includes(m.block) || !Number.isInteger(m.dapim) || m.dapim < 1 || m.dapim > 500 || !Number.isFinite(m.minPerDaf) || m.minPerDaf <= 0 || m.minPerDaf > 180 || !Number.isFinite(m.difficulty) || m.difficulty < 0 || m.difficulty > 10)) return alert("Verifique os blocos, dapim, minutos por daf e dificuldade. Há valores fora dos limites.");
+
+    const hasActivity = Object.values(state.weeks || {}).some(weekHasActivity);
+    if (hasActivity && startDate !== APP_SETTINGS.startDate) return alert("A data inicial não pode ser alterada depois que o estudo começou, para preservar o histórico.");
+
+    // Congela todas as semanas concluídas ou já iniciadas, inclusive seus alvos originais.
+    let freezeThrough = 0;
+    Object.entries(state.weeks || {}).forEach(([num, ws]) => {
+      if (weekHasActivity(ws)) freezeThrough = Math.max(freezeThrough, Number(num));
+    });
+    const frozenPrefix = SCHEDULE.filter(w => w.weekNum <= freezeThrough);
+    const consumedByMassechet = {};
+    frozenPrefix.forEach(w => w.segments.forEach(seg => {
+      consumedByMassechet[seg.massechetId] = (consumedByMassechet[seg.massechetId] || 0) + seg.dapimCount;
+    }));
+    if (nextMassechtot.some(m => m.dapim + 0.000001 < (consumedByMassechet[m.id] || 0))) {
+      return alert("O total de dapim de uma Massechet não pode ficar abaixo do que já foi planejado em semanas concluídas ou iniciadas. Aumente esse total ou preserve o valor atual.");
+    }
+    state.frozenWeeks = frozenPrefix.map(serializeWeek);
+
+    APP_SETTINGS = normalizeSettings({ weeklyHours, sessionsPerWeek, startDate, massechtot: nextMassechtot });
+    state.settings = APP_SETTINGS;
+    MASSECHTOT_DATA = APP_SETTINGS.massechtot.map(m => ({ ...m, hours: m.dapim * m.minPerDaf / 60 }));
+    START_DATE = parseLocalDate(APP_SETTINGS.startDate);
+    SCHEDULE = buildSchedule(APP_SETTINGS, state.frozenWeeks);
+    refreshPlanTotals();
+    state.selectedWeek = Math.min(Math.max(1, state.selectedWeek || 1), SCHEDULE.length);
+    saveState();
+    updateDashboard();
+    document.getElementById("settingsMessage").textContent = `Configurações aplicadas. ${freezeThrough} semana(s) preservada(s); as novas regras começam na semana ${freezeThrough + 1}. A sincronização com a nuvem está sendo realizada.`;
+  }
+
+  // =========================================================================
+  // 11. NAVEGAÇÃO & BACKUP
+  // =========================================================================
+  function switchTab(tabId, btnEl) {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById("tab-" + tabId).classList.add("active");
+    if (btnEl) btnEl.classList.add("active");
+  }
+
+  function exportBackup() {    const backup = { planId: "plan_a_interleaved_v1", exportedAt: new Date().toISOString(), state };
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backup, null, 2));
+    const a = document.createElement("a");
+    a.href = dataStr;
+    a.download = `siyum-hashas-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+  }
+
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (imported && imported.planId === "plan_a_interleaved_v1" && imported.state && imported.state.weeks) {
+          state = imported.state;
+          if (!Array.isArray(state.independentSessions)) state.independentSessions = [];
+          applySettingsFromState();
+          saveState();
+          updateDashboard();
+          alert("Progresso do Plano A restaurado com sucesso!");
+        } else {
+          alert("Este backup não corresponde ao Plano A atual. Backups da sequência anterior não podem ser importados porque as metas semanais mudaram.");
+        }
+      } catch (err) {
+        alert("Arquivo de backup inválido.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // Eventos do registro avulso (independente do calendário semanal).
+  document.getElementById("independentStudyForm").addEventListener("submit", addIndependentStudy);
+  ["independentMassechet","independentDafFrom","independentDafTo","independentMinutes"].forEach(id=>document.getElementById(id).addEventListener("input",previewIndependentStudy));
+  document.getElementById("independentDate").value = new Date().toISOString().slice(0,10);
+
+  // Inicialização: exige autenticação e carrega o estado sincronizado.
+  loadLocalState();
+  applySettingsFromState();
+  updateDashboard();
+  initializeCloudApp().catch(error => {
+    console.error("Falha ao iniciar integração Supabase:", error);
+    showAuthScreen(true);
+    setAuthMessage("Não foi possível iniciar a conexão com o Supabase. " + (error.message || "Verifique a conexão e tente novamente."), "error");
+  });
+</script>
+</body>
+</html>
